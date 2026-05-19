@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: projectm-frontend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: projectm-frontend
+  template:
+    metadata:
+      labels:
+        app: projectm-frontend
+    spec:
+      containers:
+        - name: frontend
+          image: projectm-frontend:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 80

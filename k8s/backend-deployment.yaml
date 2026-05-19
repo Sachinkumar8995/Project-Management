@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: projectm-backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: projectm-backend
+  template:
+    metadata:
+      labels:
+        app: projectm-backend
+    spec:
+      containers:
+        - name: backend
+          image: projectm-backend:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5000
+          env:
+            - name: PORT
+              value: "5000"
+            - name: MONGO_URI
+              value: mongodb://mongo:27017/projectm
+            - name: JWT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: projectm-secrets
+                  key: jwt-secret
+            - name: CLIENT_URL
+              value: http://localhost:30080
