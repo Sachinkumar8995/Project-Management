@@ -1,5 +1,6 @@
 import mongoose from 'mongoose';
-
+import dotenv from 'dotenv'
+dotenv.config();
 export const connectDB = async () => {
   const mongoUri = process.env.MONGO_URI;
 
